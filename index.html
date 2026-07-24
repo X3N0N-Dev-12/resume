@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Muhammad Ali Khan | Protected Resume Viewer</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #090A0F;
+            --card-bg: #12151E;
+            --text: #F4F4F5;
+            --text-secondary: #94A3B8;
+            --accent: #38BDF8;
+            --border: rgba(255, 255, 255, 0.08);
+            --font-heading: 'Plus Jakarta Sans', sans-serif;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Protected Header */
+        header {
+            width: 100%;
+            padding: 1.25rem 5%;
+            background: rgba(18, 21, 30, 0.9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .brand i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+        }
+
+        /* Document Target Container */
+        main {
+            width: 100%;
+            max-width: 900px;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        #pdf-render-target {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #pdf-render-target canvas {
+            max-width: 100%;
+            height: auto !important;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border);
+            pointer-events: none;
+        }
+
+        /* Footer Info */
+        footer {
+            width: 100%;
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            background: var(--card-bg);
+            margin-top: auto;
+        }
+
+        @media print {
+            body {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Muhammad Ali Khan &bull; Resume</span>
+        </div>
+        <div class="badge">
+            <i class="fa-solid fa-lock"></i> Protected View Mode
+        </div>
+        <a href="https://portfolioxenon.netlify.app" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Main Portfolio
+        </a>
+    </header>
+
+    <main>
+        <div id="pdf-render-target">
+            <div style="color:var(--text-secondary); padding:4rem; text-align:center;">
+                <i class="fa-solid fa-spinner fa-spin fa-2x" style="margin-bottom:1rem; color:var(--accent);"></i>
+                <p>Loading document securely...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><i class="fa-solid fa-shield"></i> View-Only Protection Active &bull; Downloads and Copying Disabled &bull; &copy; 2026 Muhammad Ali Khan</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Disable Right Click
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        // Disable Save, Print, Select All, Copy keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                const k = e.key.toLowerCase();
+                if (k === 's' || k === 'p' || k === 'u' || k === 'c' || k === 'a') {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        });
+
+        // Load & Render PDF onto Canvas
+        const renderPDF = async () => {
+            const container = document.getElementById('pdf-render-target');
+            if (typeof pdfjsLib === 'undefined') {
+                container.innerHTML = '<p style="color:#ef4444; padding:2rem;">Failed to load PDF engine.</p>';
+                return;
+            }
+
+            try {
+                // Setup Blob Worker
+                try {
+                    const workerCode = `importScripts('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js');`;
+                    const blob = new Blob([workerCode], { type: 'text/javascript' });
+                    pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(blob);
+                } catch(e) {
+                    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                }
+
+                const loadingTask = pdfjsLib.getDocument('resume.pdf');
+                const pdf = await loadingTask.promise;
+                container.innerHTML = '';
+
+                for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                    const page = await pdf.getPage(pageNum);
+                    const viewport = page.getViewport({ scale: 1.6 });
+
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.height = viewport.height;
+                    canvas.width = viewport.width;
+
+                    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+                    container.appendChild(canvas);
+                }
+            } catch (err) {
+                console.error("PDF load error:", err);
+                container.innerHTML = '<p style="color:#ef4444; padding:2rem;"><i class="fa-solid fa-lock"></i> Protected viewer error. Please ensure resume.pdf is uploaded to your GitHub Pages repository.</p>';
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', renderPDF);
+    </script>
+</body>
+</html>
