@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Muhammad Ali Khan | Protected Resume Viewer</title>
+    <title>Muhammad Ali Khan | Resume Viewer</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@
             align-items: center;
         }
 
-        /* Protected Header */
+        /* Document Header */
         header {
             width: 100%;
             padding: 1.25rem 5%;
@@ -149,13 +149,13 @@
 <body>
     <header>
         <div class="brand">
-            <i class="fa-solid fa-shield-halved"></i>
+            <i class="fa-solid fa-file-pdf"></i>
             <span>Muhammad Ali Khan &bull; Resume</span>
         </div>
         <div class="badge">
-            <i class="fa-solid fa-lock"></i> Protected View Mode
+            <i class="fa-solid fa-eye"></i> Document Viewer
         </div>
-        <a href="https://portfolioxenon.netlify.app" class="back-link">
+        <a href="https://portfoliositev2.netlify.app" class="back-link">
             <i class="fa-solid fa-arrow-left"></i> Main Portfolio
         </a>
     </header>
@@ -164,13 +164,13 @@
         <div id="pdf-render-target">
             <div style="color:var(--text-secondary); padding:4rem; text-align:center;">
                 <i class="fa-solid fa-spinner fa-spin fa-2x" style="margin-bottom:1rem; color:var(--accent);"></i>
-                <p>Loading document securely...</p>
+                <p>Loading document...</p>
             </div>
         </div>
     </main>
 
     <footer>
-        <p><i class="fa-solid fa-shield"></i> View-Only Protection Active &bull; Downloads and Copying Disabled &bull; &copy; 2026 Muhammad Ali Khan</p>
+        <p>&copy; 2026 Muhammad Ali Khan. All rights reserved.</p>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -225,7 +225,7 @@
                 }
             } catch (err) {
                 console.error("PDF load error:", err);
-                container.innerHTML = '<p style="color:#ef4444; padding:2rem;"><i class="fa-solid fa-lock"></i> Protected viewer error. Please ensure resume.pdf is uploaded to your GitHub Pages repository.</p>';
+                container.innerHTML = '<p style="color:#ef4444; padding:2rem;"><i class="fa-solid fa-circle-exclamation"></i> Document loading error. Please ensure resume.pdf is uploaded to your GitHub repository.</p>';
             }
         };
 
